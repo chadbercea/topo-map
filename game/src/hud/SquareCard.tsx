@@ -18,6 +18,7 @@ import { ESCROW_BOX } from '../sim/prices';
 import { kindLabel, sent, squareReports } from '../sim/intel';
 import { alertSquares, strikeable, strikeState } from '../sim/strike';
 import { contactLine, STRIKE_W, Threat } from './StrikeAlert';
+import { CONSOLE } from './console-flag';
 
 const ANCHOR_W = 240; // the flyout's width off its square's edge: compact, so it doesn't bury the map (ILI-1505)
 
@@ -67,7 +68,7 @@ export function SquareCard() {
   useEffect(() => () => void bus.emit(EV.overlays), []);
 
   const area = getMapRect();
-  if (!area) return null;
+  if (!area || CONSOLE) return null; // ?console: the square's actions are in ORION-3's panel (ILI-2386)
   if (!square) {
     sideOf.current = null; // closed: the next open picks its side afresh
     return null;
@@ -232,7 +233,7 @@ function AnchorBody({ s, square }: { s: GameState; square: string }) {
 }
 
 // The square's report.
-function Report({ s, square }: { s: GameState; square: string }) {
+export function Report({ s, square }: { s: GameState; square: string }) {
   const tags = tagSquares(s);
   const contact = alertSquares(s).includes(square) && strikeState(s, square).strikes.length > 0;
   const buildings = tags.buildings.filter((e) => e.square === square);
