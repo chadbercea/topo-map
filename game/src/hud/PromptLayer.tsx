@@ -1,3 +1,4 @@
+import { CONSOLE } from './console-flag';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { bus, EV, getMapRect } from '../game/events';
 import { game, useGame } from '../sim/store';
@@ -26,7 +27,8 @@ export function PromptLayer() {
     <>
       {/* ALPHA's imagery ask and a team call each show (ILI-1553): a call never waits unseen behind the ask. */}
       <MainPrompt which="intel" />
-      <MainPrompt which="call" />
+      {/* ?console: ALPHA's question is the console's ALPHA slot (ILI-2386). */}
+      {!CONSOLE && <MainPrompt which="call" />}
       <TrafficPrompt />
       <PlaceTags />
     </>
