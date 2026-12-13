@@ -33,8 +33,9 @@ import type { Picture } from './picture';
 export type Phase = 'standby' | 'running' | 'paused' | 'ended' | 'exited';
 
 export type MapView = 'topo' | 'relief';
-export type Settings = { mapView: MapView; city: boolean; skipIntro: boolean }; // skipIntro: START goes straight to the boot (ILI-1290)
-export const DEFAULT_SETTINGS: Settings = { mapView: 'topo', city: true, skipIntro: false };
+// sound, volume: the game's audio, on and how loud, 0 to 1 (ILI-2391).
+export type Settings = { mapView: MapView; city: boolean; skipIntro: boolean; sound: boolean; volume: number }; // skipIntro: START goes straight to the boot (ILI-1290)
+export const DEFAULT_SETTINGS: Settings = { mapView: 'topo', city: true, skipIntro: false, sound: true, volume: 0.8 };
 
 // A square ALPHA moved into blind, and what it found there when it arrived (ILI-1309): the
 // gamble's outcome, stamped on the map.

@@ -1088,7 +1088,9 @@ export class MapScene extends Phaser.Scene {
       : { x: 0, y: 0, w: width, h: height };
     const cam = this.cameras.main;
     const cover = this.cover(r, height);
-    const { zoom } = fitCamera({ w: width, h: height }, area, { x: 0, y: 0, w: WORLD_W, h: WORLD_H }, MARGIN, cover);
+    // The zoom can be fitted to more than the open map (ILI-2386): a phone's sheet covers squares, it doesn't shrink them.
+    const fitTo = r?.zoomBottom !== undefined ? { ...cover, bottom: r.zoomBottom * DPR } : cover;
+    const { zoom } = fitCamera({ w: width, h: height }, area, { x: 0, y: 0, w: WORLD_W, h: WORLD_H }, MARGIN, fitTo);
     this.baseZoom = this.fitZoom = zoom;
     cam.setZoom(zoom);
     setCellSize((CELL * zoom) / DPR); // the HUD grows with the squares (ILI-1498)

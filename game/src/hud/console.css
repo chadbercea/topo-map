@@ -1,0 +1,96 @@
+/* ?console (ILI-2386): the square's console in ORION-3's panel. Same colours and type as the war
+   room; an 8 px module; nothing under 12 px or 44 px. Every rule sits under .hud[data-console]
+   or .console, so the game without the flag is untouched. */
+.console { pointer-events: auto; overflow: hidden; display: flex; flex-direction: column; gap: 8px; min-height: 0; padding: 12px; background: var(--panel); border: 1px solid var(--line); font-size: 12px; line-height: 16px; color: var(--ink); }
+.cs-title { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.cs-title b { font-size: 24px; line-height: 32px; font-weight: 600; color: var(--accent); }
+.cs-title span { flex: 1; min-width: 0; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cs-close { flex: none; width: 44px; height: 44px; margin: -6px -8px -6px 0; font: inherit; font-size: 20px; color: var(--ink); background: none; border: 0; cursor: pointer; }
+
+/* The five slots: always these, always in this order. */
+.cs-slots { flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.cs-slots button { min-width: 0; height: 56px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font: inherit; color: var(--ink); background: none; border: 1px solid var(--line); cursor: pointer; }
+.cs-slots b { max-width: 100%; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cs-slots small { max-width: 100%; font-size: 12px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cs-slots button[data-tone='off'] b { color: var(--dim); }
+.cs-slots button[data-tone='lit'] { border-color: var(--accent); }
+.cs-slots button[data-tone='lit'] small { color: var(--accent); }
+.cs-slots button[data-tone='on'] small { color: var(--ink); }
+.cs-slots button[data-tone='run'] { border-color: #e5484d; }
+.cs-slots button[data-tone='run'] small { color: #ff8a8d; }
+.cs-slots button[data-tone='ask'] { border-color: #f0b23e; animation: cs-ask 1.2s ease-in-out infinite; }
+.cs-slots button[data-tone='ask'] small { color: #f0b23e; }
+.cs-slots button[aria-pressed='true'] { background: rgba(53, 208, 165, 0.14); box-shadow: inset 0 -3px 0 var(--accent); }
+.cs-slots button[aria-pressed='true'][data-tone='run'] { background: rgba(229, 72, 77, 0.14); box-shadow: inset 0 -3px 0 #e5484d; }
+.cs-slots button[aria-pressed='true'][data-tone='ask'] { background: rgba(240, 178, 62, 0.14); box-shadow: inset 0 -3px 0 #f0b23e; }
+.cs-slots button[aria-pressed='true'][data-tone='off'] { background: rgba(207, 232, 220, 0.06); box-shadow: inset 0 -3px 0 var(--dim); }
+@keyframes cs-ask { 50% { background: rgba(240, 178, 62, 0.22); } }
+@media (prefers-reduced-motion: reduce) { .cs-slots button[data-tone='ask'] { animation: none; } }
+
+/* The open slot's controls: one box, always under the slots. */
+.cs-detail { flex: none; display: grid; gap: 8px; align-content: start; min-height: 72px; padding: 8px; border: 1px solid var(--line); }
+.cs-why { margin: 0; align-self: center; font-size: 12px; line-height: 16px; color: var(--dim); }
+.cs-go { min-width: 0; min-height: 56px; padding: 4px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font: inherit; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #06130f; background: var(--accent); border: 1px solid var(--accent); cursor: pointer; }
+.cs-go small { font-size: 12px; font-weight: 400; letter-spacing: 0.02em; text-transform: none; }
+.cs-go[data-quiet] { color: var(--ink); background: none; }
+.cs-go:disabled { color: var(--dim); background: none; border-color: var(--line); cursor: default; }
+.cs-pair { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 8px; }
+.cs-call p { margin: 0 0 8px; font-size: 14px; line-height: 20px; }
+.cs-call p b { color: #f0b23e; }
+.cs-replies { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
+.cs-replies .cs-go { border-color: #f0b23e; }
+/* Listen and Jam, and the strike menu, are the game's own parts: sized up to the console's floor. */
+.cs-detail .sc-traffic-acts .note { font-size: 12px; line-height: 16px; }
+.cs-detail .prompt-responses { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cs-detail .prompt-responses button { min-height: 56px; font-size: 14px; }
+.cs-detail .sq-threat { margin: -8px; }
+
+/* The square's intel, last: it's the part that grows, so it never moves the slots. It's the
+   square card's own list (its styles are scoped to .square-card), docked here and sized up. */
+.cs-intel.square-card { position: static; z-index: auto; display: block; flex: 0 1 auto; min-height: 0; overflow-y: auto; border: 0; animation: none; }
+.cs-intel.square-card > * { background: none; }
+.cs-intel.square-card :is(.sc-item, .sc-item span, .sc-reports li, .sc-none, .sc-next, .note, .sc-items-head, .sc-found) { font-size: 12px; line-height: 16px; }
+.cs-intel.square-card .sc-reports .int { flex-basis: 64px; font-size: 12px; letter-spacing: 0; }
+.cs-intel.square-card .sc-reports li > span { white-space: normal; }
+
+/* ORION-3's panel keeps its name, state and picture; its buttons are the console's slots now. */
+.hud[data-console] .orion :is(.o-buttons, .o-repo, .o-last) { display: none; }
+/* Flags on the map are markers: a tap picks their square, and the console has the action. */
+.hud[data-console] :is(.sa-go, .tb-go) { display: none; }
+
+/* Desktop: the right column, ORION-3 then the console under it. */
+.hud[data-console][data-tier='wide'] { grid-template-columns: minmax(0, 1fr) 344px; }
+.hud[data-console][data-tier='wide'] .slot-orion { display: flex !important; flex-direction: column; gap: 8px; align-self: stretch !important; max-height: 100%; }
+.hud[data-console][data-tier='wide'] .slot-orion > .orion { flex: none; }
+.hud[data-console][data-tier='wide'] .slot-orion > .console { flex: 0 1 auto; }
+
+/* A tablet on its side: the rail's ORION-3 tab, the console under the picture. */
+.hud[data-console][data-tier='medium']:not([data-layout='fold']) .slot-orion { align-self: stretch !important; container-type: normal; max-height: 100%; gap: 8px; }
+.hud[data-console][data-tier='medium']:not([data-layout='fold']) .slot-orion > .orion { flex: none; }
+.hud[data-console][data-tier='medium']:not([data-layout='fold']) .slot-orion > .console { flex: 0 1 auto; }
+
+/* A tablet upright: ORION-3's picture docked under the map on the left, the console beside it. */
+.hud[data-console][data-layout='fold'] .slot-orion { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 8px; height: 336px; }
+.hud[data-console][data-layout='fold'] .orion { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: 'head' 'frame' 'saw'; }
+.hud[data-console][data-layout='fold'] .orion > .o-frame { width: 100%; height: auto; max-height: 100%; }
+
+/* A phone: the sheet is the console, ORION-3's picture small beside the square's name and intel.
+   The picture is drawn by the map's canvas underneath, so the sheet has no fill of its own: each
+   piece carries the fill, and the picture's cell is left open. */
+.hud[data-console][data-tier='compact'] { --sheet: 304px; }
+.hud[data-console][data-tier='compact'][data-sheet='full'] { --sheet: 62dvh; }
+.hud[data-console][data-tier='compact'] .slot-orion { grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: 44px 68px auto minmax(0, 1fr); gap: 0; outline: 1px solid var(--line); }
+.hud[data-console][data-tier='compact'] .slot-orion > .orion { grid-column: 1; grid-row: 1 / 3; display: block; padding: 8px; border: 0; background: none; overflow: visible; }
+.hud[data-console][data-tier='compact'] .orion > :not(.o-frame), .hud[data-console][data-tier='compact'] .orion::after { display: none; }
+.hud[data-console][data-tier='compact'] .orion > .o-frame { width: 96px; height: 96px; box-shadow: 0 0 0 8px var(--bg); }
+.hud[data-console][data-tier='compact'] .orion :is(.o-overlay, .o-targeting, .o-targets) { display: none; } /* a thumbnail: the readouts are for the full picture */
+.hud[data-console][data-tier='compact'] .console { display: contents; }
+.hud[data-console][data-tier='compact'] :is(.cs-title, .cs-intel, .cs-slots, .cs-detail) { background: var(--bg); }
+.hud[data-console][data-tier='compact'] .cs-title { grid-column: 2; grid-row: 1; padding: 8px 44px 0 8px; }
+.hud[data-console][data-tier='compact'] .cs-close { display: none; } /* the sheet has its own × */
+.hud[data-console][data-tier='compact'] .cs-intel.square-card { grid-column: 2; grid-row: 2; padding: 0 8px; overflow: hidden; }
+.hud[data-console][data-tier='compact'] .cs-intel .sc-reports li > span { white-space: nowrap; }
+.hud[data-console][data-tier='compact'] .cs-intel :is(.sc-items-head, .sc-package, .sc-next) { display: none; }
+.hud[data-console][data-tier='compact'] .cs-slots { grid-column: 1 / -1; grid-row: 3; padding: 8px; }
+.hud[data-console][data-tier='compact'] .cs-detail { grid-column: 1 / -1; grid-row: 4; margin: 0 8px 8px; box-shadow: 0 0 0 8px var(--bg); overflow-y: auto; }
+.hud[data-console][data-tier='compact']:not([data-sheet='peek']) .heartbeat-strip { visibility: hidden; } /* under the sheet */

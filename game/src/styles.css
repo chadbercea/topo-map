@@ -2520,3 +2520,10 @@ button.need:hover, button.need:focus-visible { background: color-mix(in srgb, cu
 .sc-traffic-acts button:hover:not(:disabled) { background: rgba(53, 208, 165, 0.2); }
 .sc-traffic-acts button:disabled { opacity: 0.45; cursor: default; }
 .place-tag button.pt-open-card { font: inherit; padding: 0; color: inherit; cursor: pointer; }
+
+/* Sound, in the pause menu (ILI-2391): the switch and the volume, 44 px tall. */
+.views.sound { flex-wrap: wrap; }
+.views.sound button { min-height: 44px; }
+.sound-volume { flex: 1; min-width: 160px; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 8px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+.sound-volume input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--accent); touch-action: pan-x; }
+.sound-volume input:disabled { opacity: 0.4; }

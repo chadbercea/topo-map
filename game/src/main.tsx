@@ -12,6 +12,7 @@ import '@fontsource/fira-mono/400.css'; // ORION-3's picture overlay (ILI-1504)
 import '@fontsource/fira-mono/500.css';
 import './styles.css';
 import { startPwa } from './pwa';
+import { startAudio } from './audio';
 
 // Phaser and React each own one layer. The game is created once, outside React,
 // so StrictMode's double mount never spins up a second canvas.
@@ -39,6 +40,9 @@ clearOldSaves();
 game.setOpening(...opening());
 intro.idle();
 startPwa(); // installable and offline (ILI-1335)
+// The game's sound (ILI-2388): it opens on the first tap. ?debug puts it, and an offline render, on window.
+const audio = startAudio();
+if (new URLSearchParams(location.search).has('debug')) Object.assign(window, { audio, renderAudioDemo: (what?: 'track' | 'cues') => import('./audio/demo').then((m) => m.renderDemo(what)) });
 
 const phaser = createGame(document.getElementById('game')!);
 

@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { bus, EV } from '../game/events';
 import { COMPACT, FOLD, MEDIUM, tier } from './tier';
+import { CONSOLE } from './console-flag';
 
 // An empty grid cell between the panels. It reports its box so the map fits inside it,
 // and passes input through to the canvas underneath. It also reports the open screen the
@@ -41,7 +42,7 @@ export function MapArea() {
       if (t === 'compact') {
         const open = [...document.querySelectorAll<HTMLElement>('.slot-team, .slot-satcom, .slot-orion')].filter((e) => e.offsetHeight > 0 && getComputedStyle(e).display !== 'none');
         const top = Math.min(foot ?? y + height, ...open.map((e) => e.offsetTop - 8));
-        bus.emit(EV.mapRect, { x, y, width, height: Math.max(80, top - y), coverLeft, coverTop, coverBottom: top, coverRight });
+        bus.emit(EV.mapRect, { x, y, width, height: Math.max(80, top - y), coverLeft, coverTop, coverBottom: top, coverRight, zoomBottom: CONSOLE ? (foot ?? y + height) : undefined }); // ?console: the sheet moves the map, it doesn't shrink its squares (ILI-2386)
         return;
       }
       bus.emit(EV.mapRect, { x, y, width, height, coverLeft, coverTop, coverBottom: foot || undefined, coverRight });

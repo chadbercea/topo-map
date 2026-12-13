@@ -24,6 +24,8 @@ import { WrapUp } from './WrapUp';
 import { PromptLayer } from './PromptLayer';
 import { useFlash, useUnseen, useUnseenCount } from './attention';
 import { currentCall, kindOf } from '../sim/comms';
+import { Console } from './Console';
+import { CONSOLE } from './console-flag';
 
 const debug = new URLSearchParams(location.search).has('debug');
 // Tests and debugging drive the game directly through window.game when ?debug is on.
@@ -94,6 +96,13 @@ export function Hud() {
     setSheet((h) => (h === 'peek' ? 'half' : h));
     setTab(t);
   };
+  // ?console (ILI-2386): a square picked on the map brings ORION-3's panel, and its console, forward.
+  const selected = useGame((s) => s.map.selected);
+  useEffect(() => {
+    if (!CONSOLE || !selected || !tabbed) return;
+    setTab('orion');
+    setSheet((h) => (h === 'peek' ? 'half' : h));
+  }, [selected, tabbed]);
   const closeSheet = () => {
     setLeaving(tab);
     setSheet('peek');
@@ -136,7 +145,7 @@ export function Hud() {
   });
 
   return (
-    <div className="hud" data-boot={boot} data-playing={playing} data-tab={tab} data-tier={tier} data-layout={fold ? 'fold' : undefined} data-sheet={sheet} data-leaving={leaving ?? undefined} data-picked={picked || undefined} data-log={log || undefined} data-team={teamOpen || undefined}>
+    <div className="hud" data-console={CONSOLE || undefined} data-boot={boot} data-playing={playing} data-tab={tab} data-tier={tier} data-layout={fold ? 'fold' : undefined} data-sheet={sheet} data-leaving={leaving ?? undefined} data-picked={picked || undefined} data-log={log || undefined} data-team={teamOpen || undefined}>
       <div className="slot-widget" data-overlay="widget">
         <MissionBar />
       </div>
@@ -157,6 +166,7 @@ export function Hud() {
       {tabbed && <HeartbeatStrip open={tab === 'team' && shown('team')} onToggle={toggleTeam} />}
       <div className="slot-orion" data-overlay="orion" ref={orionSlot}>
         <OrionPanel />
+        {CONSOLE && <Console />}
       </div>
       <div className="slot-bottom">
         {/* The heartbeat strip, tier one; the team panel is its drawer (ILI-1396). */}
